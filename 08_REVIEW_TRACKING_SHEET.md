@@ -1,0 +1,425 @@
+# Review Tracking Sheet Guide
+## Spreadsheet System for Monitoring Reviews and Request Performance
+
+---
+
+## Introduction
+
+What gets measured gets managed. Without a systematic way to track your review requests and their results, you're flying blind. This document provides a complete tracking system that helps you understand exactly which requests convert, which customers respond, and how your review generation efforts are performing over time.
+
+The tracking system is designed to work with any spreadsheet software—whether you prefer Google Sheets, Microsoft Excel, or Numbers on Mac. All templates are formula-based and require minimal manual calculation once data is entered.
+
+**Core Philosophy:**
+
+Track enough data to make informed decisions, but not so much that tracking becomes a burden. The goal is actionable insights, not perfection. Start with the basics and expand as the system proves valuable.
+
+---
+
+## Core Tracking Spreadsheet Structure
+
+### Overview: The Four-Column System
+
+Every effective review tracking system requires four core pieces of information:
+
+| Column | What It Tracks | Why It Matters |
+|--------|---------------|----------------|
+| Customer ID | Unique customer identifier | Prevents duplicate requests |
+| Request Date | When you asked for review | Enables timing analysis |
+| Request Channel | SMS, Email, QR, In-Person | Channel performance comparison |
+| Result | Response, Review Given, No Response | Conversion tracking |
+
+---
+
+## Tracking Sheet 1: Daily Request Log
+
+### Purpose
+
+This sheet captures every review request you make, creating a complete history of your outreach efforts.
+
+### Setup Instructions
+
+**Column Headers:**
+- Customer Name
+- Customer Email (for reference)
+- Service Date
+- Request Date
+- Request Time
+- Request Channel (SMS/Email/QR/In-Person)
+- Request Template Used
+- Customer Response
+- Review Received (Yes/No)
+- Review Date
+- Review Platform (Google/Facebook/Yelp/Other)
+- Review Rating
+- Notes
+
+### Sample Data Entry
+
+| Customer Name | Email | Service Date | Request Date | Request Time | Channel | Template | Response | Review? | Review Date | Platform | Rating | Notes |
+|---------------|-------|--------------|--------------|--------------|---------|---------|---------|---------|-------------|----------|--------|-------|
+| Sarah Mitchell | sarah@email.com | 05/10/2026 | 05/10/2026 | 2:30 PM | SMS | Template 1 | Positive | Yes | 05/11/2026 | Google | 5 | Happy with haircut |
+| James Rodriguez | james@email.com | 05/11/2026 | 05/11/2026 | 11:00 AM | Email | Template 3 | Neutral | No | - | - | - | Said he'd do it later |
+| Lisa Chen | lisa@email.com | 05/12/2026 | 05/12/2026 | 3:45 PM | QR | N/A | - | Yes | 05/12/2026 | Google | 4 | Mentioned wait time |
+
+### Key Formulas for Daily Log
+
+**Request Channel Summary:**
+```
+=COUNTIF(DailyLog!RequestChannel, "SMS")
+=COUNTIF(DailyLog!RequestChannel, "Email")
+=COUNTIF(DailyLog!RequestChannel, "QR")
+=COUNTIF(DailyLog!RequestChannel, "In-Person")
+```
+
+**Review Conversion Rate:**
+```
+=COUNTIF(DailyLog!ReviewReceived, "Yes") / COUNTIF(DailyLog!RequestDate, "<>"&"")
+```
+
+---
+
+## Tracking Sheet 2: Customer Database
+
+### Purpose
+
+This sheet maintains a master list of all customers with their contact information and review history, enabling personalized follow-up and preventing duplicate requests.
+
+### Setup Instructions
+
+**Column Headers:**
+- Customer ID (auto-generated)
+- Full Name
+- Email
+- Phone
+- First Service Date
+- Total Services/Visits
+- Last Service Date
+- Total Review Requests Sent
+- Total Reviews Given
+- Average Rating Received
+- Last Review Date
+- Customer Segment (New/Regular/VIP/At-Risk)
+- Preferred Contact Method
+- Notes
+
+### Customer Segment Definitions
+
+| Segment | Definition | Request Strategy |
+|---------|-----------|------------------|
+| New | First service within last 30 days | Immediate request, educational |
+| Regular | 2-6 services in past year | Standard requests, periodic check-ins |
+| VIP | 7+ services or high-value customer | Personal outreach, special treatment |
+| At-Risk | Previous complaint or dissatisfaction | Resolve first, request only after recovery |
+| Dormant | No service in 90+ days | Re-engagement campaign |
+
+### Key Formulas for Customer Database
+
+**Days Since Last Service:**
+```
+=IF(ISBLANK(F2), "Never", TODAY() - E2)
+```
+
+**Customer Lifetime Value Indicator:**
+```
+=IF(H2 >= 7, "VIP", IF(AND(H2 >= 2, H2 <= 6), "Regular", "New"))
+```
+
+**Request Frequency Warning:**
+```
+=IF(I2 >= 5, "Review requests capped", "Active")
+```
+
+---
+
+## Tracking Sheet 3: Weekly Performance Dashboard
+
+### Purpose
+
+This dashboard summarizes key metrics at a glance, helping you quickly assess performance and identify trends.
+
+### Weekly Metrics to Track
+
+**Volume Metrics:**
+- Total reviews requested this week
+- Total reviews received this week
+- Conversion rate (reviews per requests)
+- Average rating of reviews received
+
+**Channel Metrics:**
+- Requests by channel
+- Reviews generated by channel
+- Conversion rate by channel
+
+**Trend Metrics:**
+- Week-over-week comparison
+- Month-to-date totals
+- Year-to-date totals
+- Progress toward monthly goal
+
+### Dashboard Layout
+
+```
+╔════════════════════════════════════════════════════════════╗
+║               WEEKLY REVIEW DASHBOARD                      ║
+╠════════════════════════════════════════════════════════════╣
+║                                                            ║
+║  Week of: [DATE]                                           ║
+║                                                            ║
+║  REQUESTS MADE:              REVIEWS RECEIVED:              ║
+║  This Week: XX               This Week: XX                  ║
+║  Last Week: XX               Last Week: XX                  ║
+║  Change: +/-XX%              Change: +/-XX%                 ║
+║                                                            ║
+║  CONVERSION RATE:           AVERAGE RATING:                 ║
+║  Current: XX%               Current: X.X                   ║
+║  Target: 10%                 Target: 4.7+                   ║
+║                                                            ║
+║  CHANNEL BREAKDOWN:                                        ║
+║  SMS: XX requests → XX reviews (XX% conversion)             ║
+║  Email: XX requests → XX reviews (XX% conversion)           ║
+║  QR Code: XX scans → XX reviews (XX% conversion)           ║
+║  In-Person: XX requests → XX reviews (XX% conversion)       ║
+║                                                            ║
+║  GOAL PROGRESS:                                             ║
+║  Monthly Goal: XX reviews                                   ║
+║  Reviews Achieved: XX reviews (XX%)                        ║
+║  Reviews Needed: XX reviews                                ║
+║                                                            ║
+╚════════════════════════════════════════════════════════════╝
+```
+
+### Key Formulas for Dashboard
+
+**This Week's Requests:**
+```
+=COUNTIF(DailyLog!RequestDate, ">="&DATE(TODAY(),1,TODAY())-WEEKDAY(TODAY(),2))
+```
+
+**This Week's Reviews:**
+```
+=COUNTIF(DailyLog!ReviewDate, ">="&DATE(TODAY(),1,TODAY())-WEEKDAY(TODAY(),2))
+```
+
+**Channel Conversion Rate:**
+```
+=COUNTIFS(DailyLog!ReviewReceived, "Yes", DailyLog!RequestChannel, "SMS") / COUNTIF(DailyLog!RequestChannel, "SMS")
+```
+
+---
+
+## Tracking Sheet 4: Response Time Analysis
+
+### Purpose
+
+Understanding when customers respond to requests helps optimize your timing strategy.
+
+### Data Points to Capture
+
+**Request Timing:**
+- Day of week requested
+- Time of day requested
+- Days since service completion
+
+**Response Timing:**
+- Day of week response received
+- Days between request and review
+
+### Analysis Framework
+
+| Metric | Calculation | What It Tells You |
+|--------|-------------|-------------------|
+| Average Response Time | Mean days from request to review | Overall responsiveness |
+| Fastest Response Channel | Minimum days by channel | Best-performing channel |
+| Optimal Request Day | Mode of review days | When to send requests |
+| Peak Response Period | Mode of response times | Best time of day |
+
+### Key Formulas
+
+**Response Time in Days:**
+```
+=IF(ISBLANK(K2), "", K2 - D2)
+```
+
+**Average Response Time:**
+```
+=IFERROR(AVERAGEIF(ResponseTimes, "<>", ResponseTimes), 0)
+```
+
+---
+
+## Tracking Sheet 5: Negative Review Tracker
+
+### Purpose
+
+Track any negative reviews received and monitor your response and resolution process.
+
+### Setup Instructions
+
+**Column Headers:**
+- Review ID (auto-generated)
+- Platform
+- Customer Name
+- Review Date
+- Star Rating
+- Issue Categories (select all that apply)
+- Review Content Summary
+- Response Date
+- Response Sent (Yes/No)
+- Resolution Status (Pending/In Progress/Resolved/Unresolved)
+- Resolution Date
+- Customer Follow-Up Conducted
+- Outcome Notes
+
+### Issue Categories
+
+| Category | Description |
+|----------|-------------|
+| Quality | Product or service quality below expectations |
+| Wait Time | Excessive waiting for service or appointment |
+| Staff Behavior | Unprofessional or unhelpful staff interaction |
+| Pricing | Concerns about cost or value |
+| Communication | Miscommunication or lack of clear information |
+| Timing | Service took longer than expected or promised |
+| Availability | Difficulty booking or scheduling |
+| Cleanliness | Facility or equipment cleanliness concerns |
+
+### Key Formulas
+
+**Average Response Time to Reviews:**
+```
+=IFERROR(AVERAGEIF(NegativeTracker!ResponseDate, "<>"&"", NegativeTracker!ResponseDate - NegativeTracker!ReviewDate), "N/A")
+```
+
+**Resolution Rate:**
+```
+=COUNTIF(NegativeTracker!ResolutionStatus, "Resolved") / COUNTIF(NegativeTracker!ResolutionStatus, "<>"&"")
+```
+
+---
+
+## Tracking Sheet 6: Monthly and Annual Summary
+
+### Purpose
+
+Roll up your daily data into monthly and yearly summaries for strategic planning and goal setting.
+
+### Monthly Summary Metrics
+
+| Metric | Formula | Goal |
+|--------|---------|------|
+| Total Requests | SUM of daily requests | Based on customer volume |
+| Total Reviews | SUM of reviews received | 10% of requests minimum |
+| Conversion Rate | Reviews / Requests | 10%+ |
+| Average Rating | AVERAGE of all ratings | 4.7+ |
+| Negative Review Rate | Negative reviews / Total reviews | Under 5% |
+| Response Rate to Negatives | Responded negatives / Total negatives | 100% |
+
+### Annual Summary Metrics
+
+| Metric | What It Shows |
+|--------|--------------|
+| Total Reviews (Year) | Business growth in reviews |
+| Reviews by Platform | Where to focus efforts |
+| Rating Trend | Improving or declining satisfaction |
+| Request Volume | Effort put into review generation |
+| Conversion Efficiency | Getting better or stagnating |
+
+### Year-Over-Year Comparison
+
+```
+This Year vs. Last Year:
+- Reviews: +XX% (or -XX%)
+- Average Rating: X.X vs. X.X
+- Negative Rate: XX% vs. XX%
+```
+
+---
+
+## Google Sheets Template Structure
+
+### Creating the Template
+
+**Step 1: Create New Spreadsheet**
+1. Open Google Sheets
+2. Create new blank spreadsheet
+3. Name it "Review Tracking System"
+
+**Step 2: Create Individual Sheets**
+1. Right-click tab at bottom
+2. Select "Add new sheet"
+3. Name sheets: Daily Log, Customer Database, Dashboard, Response Analysis, Negative Reviews, Monthly Summary, Annual Summary
+
+**Step 3: Set Up Column Headers**
+1. Copy column headers from each section above
+2. Format first row as header (bold, background color)
+3. Freeze first row on each sheet
+
+**Step 4: Add Data Validation**
+1. Select column for Request Channel
+2. Click Data → Data Validation
+3. Add dropdown options: SMS, Email, QR, In-Person
+4. Repeat for other categorical columns
+
+### Sharing and Access
+
+- Share with team members who need access
+- Set view-only for staff who just log data
+- Set edit access for managers who analyze data
+- Consider creating a mobile-friendly view for on-the-go logging
+
+---
+
+## Quick Reference: Key Metrics to Track
+
+### Daily (2 minutes)
+- Number of requests sent
+- Number of reviews received
+- Any negative reviews requiring response
+
+### Weekly (15-20 minutes)
+- Conversion rate by channel
+- Week-over-week trends
+- Staff performance review
+- Goal progress check
+
+### Monthly (1 hour)
+- Full performance analysis
+- Strategy adjustment based on data
+- Goal setting for next month
+- Team recognition and coaching
+
+### Quarterly (2-3 hours)
+- Deep dive into trends
+- Strategy refinement
+- Platform-specific analysis
+- Competitive benchmarking if data available
+
+---
+
+## Troubleshooting Common Tracking Issues
+
+### Issue: Data Entry Takes Too Much Time
+
+**Solution:** Simplify. Track only essential columns until habit forms. Add more columns later.
+
+### Issue: Forgetting to Log Reviews
+
+**Solution:** Set calendar reminders. Build logging into daily routine (end of shift).
+
+### Issue: Inconsistent Data Entry
+
+**Solution:** Create dropdown menus for categorical data. Use formulas where possible.
+
+### Issue: Not Using the Data
+
+**Solution:** Schedule weekly review even if short. Share dashboard with team for accountability.
+
+---
+
+## Related Documents
+
+- **SMS Scripts:** See `02_SMS_SCRIPTS.md` for request templates
+- **Email Templates:** See `03_EMAIL_TEMPLATES.md` for request templates
+- **Follow-Up Schedule:** See `07_FOLLOWUP_SCHEDULE.md` for systematizing requests
+- **Google Review Link:** See `09_GOOGLE_REVIEW_LINK.md` for your review URL
+- **Staff Checklist:** See `05_STAFF_CHECKLIST.md` for team training
